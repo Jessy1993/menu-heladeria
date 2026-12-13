@@ -3,33 +3,57 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Menú Digital - Heladería</title>
+  <title>Menú Digital - Ila Yura Heladería Gourmet</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@600;700&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
   <style>
     :root {
-      --primary: #211a1b;
-      --primary-dark: #c9184a;
-      --bg: #fff8f9;
-      --card: #ffffff;
-      --text: #2b2d42;
-      --muted: #6c757d;
+      --bg: #141210;
+      --surface: #1e1a16;
+      --surface-elevated: #27221d;
+      --gold: #e0b84c;
+      --gold-soft: rgba(224, 184, 76, 0.16);
+      --gold-border: rgba(224, 184, 76, 0.35);
+      --text: #f6f1e7;
+      --muted: #c8beaa;
       --whatsapp: #25d366;
     }
 
-    * { box-sizing: border-box; margin: 0; padding: 0; font-family: system-ui, -apple-system, sans-serif; }
-    body { background: var(--bg); color: var(--text); padding-bottom: 90px; }
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+      font-family: 'Plus Jakarta Sans', system-ui, -apple-system, sans-serif;
+    }
+
+    body {
+      background: var(--bg);
+      color: var(--text);
+      padding-bottom: 96px;
+      min-height: 100vh;
+    }
 
     /* Encabezado */
     header {
-      background: linear-gradient(135deg, var(--primary), var(--primary-dark));
-      color: white;
+      background: linear-gradient(180deg, #231e18 0%, #141210 100%);
+      border-bottom: 1px solid var(--gold-border);
       text-align: center;
-      padding: 24px 16px;
-      border-bottom-left-radius: 20px;
-      border-bottom-right-radius: 20px;
-      box-shadow: 0 4px 12px rgba(255, 77, 109, 0.25);
+      padding: 26px 16px 22px;
     }
-    header h1 { font-size: 1.5rem; margin-bottom: 4px; }
-    header p { font-size: 0.9rem; opacity: 0.9; }
+
+    header h1 {
+      font-family: 'Playfair Display', Georgia, serif;
+      font-size: 1.75rem;
+      letter-spacing: 0.5px;
+      color: var(--gold);
+      margin-bottom: 6px;
+    }
+
+    header p {
+      font-size: 0.9rem;
+      color: var(--muted);
+    }
 
     /* Filtros de categoría */
     .filters {
@@ -38,24 +62,31 @@
       overflow-x: auto;
       padding: 16px;
       scrollbar-width: none;
+      max-width: 640px;
+      margin: 0 auto;
     }
-    .filters::-webkit-scrollbar { display: none; }
+
+    .filters::-webkit-scrollbar {
+      display: none;
+    }
+
     .filter-btn {
-      background: var(--card);
-      border: 1px solid #ffd6de;
+      background: var(--surface);
+      border: 1px solid var(--gold-border);
       color: var(--text);
       padding: 8px 16px;
       border-radius: 20px;
-      font-size: 0.9rem;
+      font-size: 0.88rem;
       font-weight: 600;
       white-space: nowrap;
       cursor: pointer;
       transition: 0.2s;
     }
+
     .filter-btn.active {
-      background: var(--primary);
-      color: white;
-      border-color: var(--primary);
+      background: var(--gold);
+      color: #141210;
+      border-color: var(--gold);
     }
 
     /* Lista de productos */
@@ -64,47 +95,87 @@
       grid-template-columns: 1fr;
       gap: 12px;
       padding: 0 16px;
-      max-width: 600px;
+      max-width: 640px;
       margin: 0 auto;
     }
+
     .card {
-      background: var(--card);
+      background: var(--surface);
+      border: 1px solid var(--gold-border);
       border-radius: 14px;
-      padding: 14px;
+      padding: 15px;
       display: flex;
       justify-content: space-between;
       align-items: center;
-      box-shadow: 0 2px 8px rgba(0,0,0,0.05);
       gap: 12px;
     }
-    .card.agotado { opacity: 0.55; }
-    .info h3 { font-size: 1.05rem; margin-bottom: 4px; }
-    .info p { font-size: 0.85rem; color: var(--muted); margin-bottom: 8px; line-height: 1.3; }
-    .price { font-weight: 700; color: var(--primary-dark); font-size: 1rem; }
+
+    .card.agotado {
+      opacity: 0.5;
+    }
+
+    .info h3 {
+      font-family: 'Playfair Display', Georgia, serif;
+      font-size: 1.08rem;
+      color: var(--text);
+      margin-bottom: 4px;
+    }
+
+    .info p {
+      font-size: 0.85rem;
+      color: var(--muted);
+      margin-bottom: 8px;
+      line-height: 1.35;
+    }
+
+    .price {
+      font-weight: 700;
+      color: var(--gold);
+      font-size: 1rem;
+    }
+
     .badge-agotado {
-      background: #e9ecef;
-      color: #495057;
+      background: var(--surface-elevated);
+      color: var(--muted);
+      border: 1px solid var(--gold-border);
       font-size: 0.75rem;
-      padding: 4px 8px;
-      border-radius: 6px;
+      padding: 5px 10px;
+      border-radius: 8px;
       font-weight: 600;
     }
 
     /* Controles de cantidad */
-    .actions { display: flex; align-items: center; gap: 8px; }
-    .btn-qty {
-      width: 30px;
-      height: 30px;
-      border-radius: 50%;
-      border: none;
-      background: #ffe5ec;
-      color: var(--primary-dark);
-      font-weight: bold;
-      font-size: 1.1rem;
-      cursor: pointer;
+    .actions {
+      display: flex;
+      align-items: center;
+      gap: 8px;
     }
-    .btn-qty:active { transform: scale(0.92); }
-    .qty-num { font-weight: 700; min-width: 18px; text-align: center; }
+
+    .btn-qty {
+      width: 32px;
+      height: 32px;
+      border-radius: 50%;
+      border: 1px solid var(--gold);
+      background: var(--gold-soft);
+      color: var(--gold);
+      font-weight: bold;
+      font-size: 1.15rem;
+      cursor: pointer;
+      transition: 0.15s;
+    }
+
+    .btn-qty:active {
+      transform: scale(0.92);
+      background: var(--gold);
+      color: #141210;
+    }
+
+    .qty-num {
+      font-weight: 700;
+      color: var(--text);
+      min-width: 18px;
+      text-align: center;
+    }
 
     /* Barra flotante de pedido */
     .cart-bar {
@@ -113,35 +184,39 @@
       left: 50%;
       transform: translateX(-50%);
       width: calc(100% - 32px);
-      max-width: 568px;
+      max-width: 608px;
       background: var(--whatsapp);
-      color: white;
+      color: #0b1f12;
       padding: 14px 20px;
       border-radius: 16px;
       display: none;
       justify-content: space-between;
       align-items: center;
-      box-shadow: 0 6px 20px rgba(37, 211, 102, 0.35);
+      box-shadow: 0 8px 24px rgba(0, 0, 0, 0.45);
       cursor: pointer;
       font-weight: 700;
       border: none;
-      font-size: 1rem;
+      font-size: 0.98rem;
     }
-    .cart-bar.visible { display: flex; }
+
+    .cart-bar.visible {
+      display: flex;
+    }
   </style>
 </head>
 <body>
 
   <header>
-    <h1>🍦 Heladería Artesanal</h1>
-    <p>Escanea, elige tu favorito y pide al instante</p>
+    <h1>Ila Yura · Heladería Gourmet</h1>
+    <p>Elige tu presentación, arma tu pedido y escríbenos por WhatsApp</p>
   </header>
 
   <nav class="filters" id="filters">
     <button class="filter-btn active" data-cat="todos">Todos</button>
-    <button class="filter-btn" data-cat="helados">Conos y Vasos</button>
-    <button class="filter-btn" data-cat="copas">Copas Especiales</button>
-    <button class="filter-btn" data-cat="bebidas">Malteadas</button>
+    <button class="filter-btn" data-cat="conos-tulipanes">Conos y Tulipanes</button>
+    <button class="filter-btn" data-cat="vasos-copas">Vasos y Copas</button>
+    <button class="filter-btn" data-cat="especiales">Tostada y Nachos</button>
+    <button class="filter-btn" data-cat="antojitos">Antojitos</button>
   </nav>
 
   <main class="menu-grid" id="menu-container"></main>
@@ -152,16 +227,21 @@
   </button>
 
   <script>
-    // 1. CONFIGURACIÓN DEL NEGOCIO (Fácil de editar)
-    const TELEFONO_HELADERIA = "593999999999"; // Código de país + número sin '+'
+    const TELEFONO_HELADERIA = "593969000019";
 
-    // 2. BASE DE DATOS DE PRODUCTOS (Luego se puede migrar a un archivo data.json o Google Sheets)
     const productos = [
-      { id: 1, nombre: "Cono Doble Artesanal", desc: "2 bolas a elección + galleta crujiente.", precio: 2.50, categoria: "helados", disponible: true },
-      { id: 2, nombre: "Copa Banana Split", desc: "3 sabores, plátano, crema chantilly, chispas y cereza.", precio: 4.50, categoria: "copas", disponible: true },
-      { id: 3, nombre: "Malteada Oreo", desc: "Helado de vainilla batido con galletas Oreo y crema.", precio: 3.75, categoria: "bebidas", disponible: true },
-      { id: 4, nombre: "Copa Frutos Rojos", desc: "Helado de yogurt y fresa con salsa natural de mora.", precio: 4.00, categoria: "copas", disponible: true },
-      { id: 5, nombre: "Vaso Tulipán 3 Sabores", desc: "Canasta de barquillo con 3 bolas y topping de chocolate.", precio: 3.50, categoria: "helados", disponible: false }
+      { id: 1, nombre: "Cono Simple", desc: "Helado artesanal en cono crujiente.", precio: 1.75, categoria: "conos-tulipanes", disponible: true },
+      { id: 2, nombre: "Cono Doble", desc: "Doble porción de helado en cono.", precio: 2.75, categoria: "conos-tulipanes", disponible: true },
+      { id: 3, nombre: "Tulipán Simple", desc: "Canasta de galleta con 1 bola de helado.", precio: 2.00, categoria: "conos-tulipanes", disponible: true },
+      { id: 4, nombre: "Tulipán Doble", desc: "Canasta de galleta con 2 bolas de helado.", precio: 3.00, categoria: "conos-tulipanes", disponible: true },
+      { id: 5, nombre: "Vaso Simple / Copa Simple", desc: "Porción sencilla en vaso o copa.", precio: 2.00, categoria: "vasos-copas", disponible: true },
+      { id: 6, nombre: "Vaso Doble / Copa Doble", desc: "Porción doble en vaso o copa.", precio: 3.00, categoria: "vasos-copas", disponible: true },
+      { id: 7, nombre: "Tostada Sweet Simple", desc: "Presentación dulce especial simple.", precio: 2.00, categoria: "especiales", disponible: true },
+      { id: 8, nombre: "Tostada Sweet Doble", desc: "Presentación dulce especial doble.", precio: 3.00, categoria: "especiales", disponible: true },
+      { id: 9, nombre: "Nachos de Galleta Simple", desc: "Nachos de galleta + 1 bola de helado + chocolate + chantilly.", precio: 3.00, categoria: "especiales", disponible: true },
+      { id: 10, nombre: "Nachos de Galleta Doble", desc: "Nachos de galleta + 2 bolas de helado + chocolate + chantilly.", precio: 4.00, categoria: "especiales", disponible: true },
+      { id: 11, nombre: "Paletas", desc: "Paleta artesanal de la casa.", precio: 1.50, categoria: "antojitos", disponible: true },
+      { id: 12, nombre: "Pincho de Piña con Chocolate", desc: "Piña fresca cubierta con chocolate.", precio: 1.00, categoria: "antojitos", disponible: true }
     ];
 
     let carrito = {};
@@ -169,7 +249,6 @@
 
     const menuContainer = document.getElementById("menu-container");
 
-    // Renderizar menú
     function renderMenu() {
       menuContainer.innerHTML = "";
       const filtrados = categoriaActual === "todos"
@@ -199,7 +278,6 @@
       });
     }
 
-    // Gestión del carrito
     function cambiarCantidad(id, delta) {
       carrito[id] = (carrito[id] || 0) + delta;
       if (carrito[id] <= 0) delete carrito[id];
@@ -223,9 +301,8 @@
       bar.classList.toggle("visible", totalItems > 0);
     }
 
-    // Generar mensaje de WhatsApp
     function enviarPedidoWhatsApp() {
-      let mensaje = "Hola, me gustaría hacer el siguiente pedido del Menú QR:%0A%0A";
+      let mensaje = "Hola Ila Yura, me gustaría hacer el siguiente pedido:%0A%0A";
       let total = 0;
 
       for (const [id, qty] of Object.entries(carrito)) {
@@ -239,7 +316,6 @@
       window.open(`https://wa.me/${TELEFONO_HELADERIA}?text=${mensaje}`, "_blank");
     }
 
-    // Eventos de filtros
     document.querySelectorAll(".filter-btn").forEach(btn => {
       btn.addEventListener("click", () => {
         document.querySelector(".filter-btn.active").classList.remove("active");
@@ -249,7 +325,6 @@
       });
     });
 
-    // Inicializar
     renderMenu();
   </script>
 </body>
