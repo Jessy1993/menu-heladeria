@@ -89,6 +89,59 @@
       border-color: var(--gold);
     }
 
+    /* Panel de sabores */
+    .flavors-panel {
+      max-width: 640px;
+      margin: 0 auto 14px;
+      padding: 12px 16px;
+      background: var(--surface);
+      border: 1px solid var(--gold-border);
+      border-radius: 14px;
+    }
+
+    .flavors-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: baseline;
+      gap: 8px;
+      flex-wrap: wrap;
+      margin-bottom: 10px;
+    }
+
+    .flavors-header h2 {
+      font-family: 'Playfair Display', Georgia, serif;
+      font-size: 1rem;
+      color: var(--gold);
+    }
+
+    .flavors-header span {
+      font-size: 0.78rem;
+      color: var(--muted);
+    }
+
+    .flavor-chips {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+    }
+
+    .flavor-chip {
+      font-size: 0.8rem;
+      padding: 5px 10px;
+      border-radius: 999px;
+      background: var(--surface-elevated);
+      border: 1px solid var(--gold-border);
+      color: var(--text);
+      cursor: pointer;
+    }
+
+    .flavor-chip.selected {
+      background: var(--gold);
+      color: #141210;
+      border-color: var(--gold);
+      font-weight: 700;
+    }
+
     /* Lista de productos */
     .menu-grid {
       display: grid;
@@ -219,6 +272,14 @@
     <button class="filter-btn" data-cat="antojitos">Antojitos</button>
   </nav>
 
+  <section class="flavors-panel" aria-label="Sabores disponibles">
+    <div class="flavors-header">
+      <h2>Sabores y Especiales</h2>
+      <span>Tradicionales · Amazónicos · Especiales (+$3.25)</span>
+    </div>
+    <div class="flavor-chips" id="flavor-chips"></div>
+  </section>
+
   <main class="menu-grid" id="menu-container"></main>
 
   <button class="cart-bar" id="whatsapp-btn" onclick="enviarPedidoWhatsApp()">
@@ -244,10 +305,53 @@
       { id: 12, nombre: "Pincho de Piña con Chocolate", desc: "Piña fresca cubierta con chocolate.", precio: 1.00, categoria: "antojitos", disponible: true }
     ];
 
+    const SABORES = [
+      { nombre: "Café", extra: 0 },
+      { nombre: "Mocaccino", extra: 0 },
+      { nombre: "Vainilla", extra: 0 },
+      { nombre: "Oreo", extra: 0 },
+      { nombre: "Maracuyá", extra: 0 },
+      { nombre: "Stracciatella", extra: 0 },
+      { nombre: "Tango", extra: 0 },
+      { nombre: "Mora", extra: 0 },
+      { nombre: "Ron Pasas", extra: 0 },
+      { nombre: "Frutos secos Amazónicos", extra: 0 },
+      { nombre: "Chocolate con pasta de cacao", extra: 0 },
+      { nombre: "Chocobanana", extra: 0 },
+      { nombre: "Frutos secos tradicionales", extra: 0 },
+      { nombre: "Ayahuasca (Especial)", extra: 3.25 },
+      { nombre: "Pistacho (Especial)", extra: 3.25 }
+    ];
+
+    let saboresSeleccionados = [];
     let carrito = {};
     let categoriaActual = "todos";
 
     const menuContainer = document.getElementById("menu-container");
+
+    function renderSabores() {
+      const cont = document.getElementById("flavor-chips");
+      if (!cont) return;
+      cont.innerHTML = "";
+
+      SABORES.forEach((s) => {
+        const btn = document.createElement("button");
+        btn.type = "button";
+        const activa = saboresSeleccionados.includes(s.nombre);
+        btn.className = `flavor-chip ${activa ? "selected" : ""}`;
+        btn.textContent = s.extra > 0 ? `${s.nombre} +$${s.extra.toFixed(2)}` : s.nombre;
+        btn.onclick = () => {
+          if (activa) {
+            saboresSeleccionados = saboresSeleccionados.filter((x) => x !== s.nombre);
+          } else {
+            saboresSeleccionados.push(s.nombre);
+          }
+          renderSabores();
+          actualizarBarra();
+        };
+        cont.appendChild(btn);
+      });
+    }
 
     function renderMenu() {
       menuContainer.innerHTML = "";
@@ -292,8 +396,16 @@
 
       for (const [id, qty] of Object.entries(carrito)) {
         const prod = productos.find(p => p.id == id);
+        if (!prod) continue;
         totalItems += qty;
         totalPrecio += prod.precio * qty;
+      }
+
+      if (saboresSeleccionados.length > 0) {
+        for (const nombre of saboresSeleccionados) {
+          const s = SABORES.find(item => item.nombre === nombre);
+          if (s && s.extra > 0) totalPrecio += s.extra;
+        }
       }
 
       document.getElementById("cart-count").textContent = `${totalItems} ${totalItems === 1 ? "producto" : "productos"}`;
@@ -307,9 +419,24 @@
 
       for (const [id, qty] of Object.entries(carrito)) {
         const prod = productos.find(p => p.id == id);
+        if (!prod) continue;
         const subtotal = prod.precio * qty;
         total += subtotal;
         mensaje += `• ${qty}x ${prod.nombre} ($${subtotal.toFixed(2)})%0A`;
+      }
+
+      if (saboresSeleccionados.length > 0) {
+        let extraSabores = 0;
+        const detalleSabores = saboresSeleccionados.map(nombre => {
+          const s = SABORES.find(item => item.nombre === nombre);
+          if (s && s.extra > 0) {
+            extraSabores += s.extra;
+            return `${nombre} (+$${s.extra.toFixed(2)})`;
+          }
+          return nombre;
+        });
+        total += extraSabores;
+        mensaje += `%0ASabores elegidos: ${detalleSabores.join(", ")}%0A`;
       }
 
       mensaje += `%0A*Total estimado: $${total.toFixed(2)}*`;
@@ -325,8 +452,8 @@
       });
     });
 
+    renderSabores();
     renderMenu();
   </script>
 </body>
 </html>
-
